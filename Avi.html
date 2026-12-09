@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Superstar</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+:root{--rose:#b85f79;--deep:#71384f;--pink:#f5dce2;--cream:#fffaf5;--ink:#573c48}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fff8f4;color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#d99aaa .7px,transparent .7px);background-size:18px 18px;z-index:-1}
+a{color:inherit}.serif{font-family:'Playfair Display',serif}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:55px 20px;position:relative;background:radial-gradient(ellipse at 50% 15%,#fff 0,#fff6f3 48%,#f7e3e7 100%)}
+.hero:before,.hero:after{content:"✿";position:absolute;color:#d99aaa;opacity:.5;font-size:clamp(65px,12vw,130px)}
+.hero:before{top:7%;left:7%;transform:rotate(-18deg)}.hero:after{bottom:7%;right:8%;transform:rotate(18deg)}
+.kicker{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#a66c7e}
+.hero h1{font-size:clamp(48px,10vw,92px);line-height:1.02;font-weight:400;color:var(--deep);margin:20px auto 14px}
+.hero h1 em{color:var(--rose);font-weight:400}
+.hero p{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(17px,3vw,22px);color:#956477;margin:0 auto 28px}
+.heart{color:var(--rose);font-size:25px}
+.btn{border:1px solid #c9879b;background:var(--deep);color:#fff;border-radius:40px;padding:14px 25px;letter-spacing:1px;font-size:11px;text-transform:uppercase;text-decoration:none;display:inline-block;cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-3px);background:#8d4963;box-shadow:0 10px 25px #71384f22}
+.scroll{position:absolute;bottom:20px;font-size:10px;letter-spacing:2px;color:#a77a89}
+section{padding:85px 20px}.section-inner{width:min(1000px,100%);margin:auto}
+.section-head{text-align:center;margin-bottom:38px}.section-head .kicker{margin-bottom:12px;display:block}
+.section-head h2{font:400 clamp(34px,6vw,52px) 'Playfair Display',serif;color:var(--deep);margin:0}
+.section-head p{color:#987b86;font-size:14px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;align-items:start}
+.polaroid{background:#fff;padding:12px 12px 19px;box-shadow:0 12px 32px #73425514;transform:rotate(var(--tilt));transition:.3s}
+.polaroid:hover{transform:rotate(0) translateY(-7px);box-shadow:0 18px 35px #73425522}
+.photo{aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#f8e1e6,#f2d1d9 55%,#f9eee7);color:#a96f82;text-align:center;padding:15px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .placeholder{font:italic 16px 'Playfair Display',serif;line-height:1.5}
+.caption{text-align:center;font:italic 17px 'Playfair Display',serif;color:#845468;padding-top:14px}
+.gallery-note{text-align:center;font-size:12px;color:#a17e8b;margin-top:22px}
+.letter-section{background:linear-gradient(140deg,#f8e8e9,#fff8f3)}
+.letter{max-width:720px;margin:auto;background:#fffdf9;padding:clamp(26px,6vw,58px);box-shadow:0 15px 50px #743d5212;border:1px solid #f1dce0;position:relative}
+.letter:before{content:"♡";position:absolute;top:15px;right:22px;color:#d9a0af;font-size:27px}
+.letter h3{font:italic 31px 'Playfair Display',serif;color:var(--rose);margin:0 0 22px}
+.letter p{font:16px/1.95 'Playfair Display',serif;color:#654b56}
+.sign{font:italic 25px 'Playfair Display',serif;color:var(--deep);text-align:right;margin-top:28px}
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.reason{padding:25px 18px;text-align:center;background:#fff;border:1px solid #f1e1e4;border-radius:4px}
+.reason span{font-size:25px}.reason h3{font:italic 21px 'Playfair Display',serif;color:#96566e;font-weight:400;margin:12px 0 8px}.reason p{font-size:13px;line-height:1.7;color:#876e79;margin:0}
+.last{background:var(--deep);color:#fff;text-align:center;padding:85px 20px}
+.last h2{font:400 clamp(36px,7vw,64px) 'Playfair Display',serif;margin:0 0 15px}
+.last p{font:italic 18px 'Playfair Display',serif;color:#f1dce3}
+.last .heart{color:#f3b6c7}.footer{font-size:10px;letter-spacing:3px;color:#e5c5cf;margin-top:35px}
+.music-note{font-size:11px;color:#a78390;margin-top:12px}
+.float{position:fixed;bottom:-30px;pointer-events:none;z-index:5;animation:rise 6s linear forwards;color:#c46e89}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@media(max-width:680px){.gallery{grid-template-columns:repeat(2,1fr);gap:15px}.gallery .polaroid:last-child{grid-column:1/-1;width:70%;justify-self:center}.reasons{grid-template-columns:1fr}.hero:before{left:2%}.hero:after{right:2%}}
+@media(max-width:390px){.gallery{grid-template-columns:1fr}.gallery .polaroid:last-child{grid-column:auto;width:100%}}
+
+</style>
+</head>
+<body>
+  <audio id="birthdayMusic" loop preload="auto">
+    <source src="./Sufjan Stevens - Mystery of Love (From Call Me By Your Name Soundtrack).mp3" type="audio/mpeg">
+</audio>
+<script>
+const music = document.getElementById('birthdayMusic');
+let musicStarted = false;
+
+document.addEventListener('click', async (e) => {
+
+    if (e.target.closest('a')) {
+
+        // Start Mystery of Love on the first click
+        if (!musicStarted) {
+            try {
+                await music.play();
+                musicStarted = true;
+            } catch (error) {
+                console.log("Music could not start. Please try again.");
+            }
+        }
+
+        // Your existing floating heart animation
+        for (let i = 0; i < 12; i++) {
+            const s = document.createElement('span');
+            s.className = 'float';
+            s.textContent = ['♡', '♥', '✧'][Math.floor(Math.random() * 3)];
+
+            s.style.left = Math.random() * 100 + 'vw';
+            s.style.animationDuration = (4 + Math.random() * 3) + 's';
+            s.style.fontSize = (14 + Math.random() * 18) + 'px';
+
+            document.body.appendChild(s);
+            setTimeout(() => s.remove(), 7500);
+        }
+    }
+});
+</script>
+<header class="hero">
+  <div>
+    <div class="kicker">A small page from me to let you know how much you mean to me</div>
+    <div class="heart">♡</div>
+    <h1>Happy Birthdayyy,<br><em>my beautiful Avipsha.</em></h1>
+    <p>It's Avipsha Day Babyyyy.</p>
+    <a class="btn" href="#memories">Click here to get started</a>
+  </div>
+  <div class="scroll">SCROLL DOWN · THERE'S MORE ♡</div>
+</header>
+
+
+
+<section id="memories">
+ <div class="section-inner">
+  <div class="section-head"><span class="kicker">Welcome to 20s</span><h2>You are my favourite view</h2><p>"You're my vice, you're my muse You're a nineteenth floor view I don't see nobody but you".</p></div>
+  <div class="gallery">
+   <div class="polaroid" style="--tilt:-3deg"><div class="photo"><div class="placeholder"><br><small><img src = './my love.jpeg'></small></div></div><div class="caption">Your delectable eyes</div></div>
+   <div class="polaroid" style="--tilt:2deg"><div class="photo"><div class="placeholder"><img src = './favourite.jpeg'><br><small></small></div></div><div class="caption">That smile of yours makes me drive crazyyy</div></div>
+   <div class="polaroid" style="--tilt:-1deg"><div class="photo"><div class="placeholder">A memory to hold on to<img src = './us.jpeg'><br><small>♡ </small></div></div><div class="caption">just the two of us</div></div>
+  </div>
+  <div class="gallery-note"></div>
+ </div>
+</section>
+
+<section class="letter-section">
+ <div class="section-inner">
+  <div class="section-head"><span class="kicker">to the love of my life</span><h2>For you, my dearest.</h2></div>
+  <article class="letter">
+   <h3>My Sunshine,</h3>
+   <p>A very happy birthday to you my love. ❤️</p>
+   <p>My jhinuk, you have turned 20 this year, you are all grown up. My beautiful jhinuk, just stay like this. I wish I could freeze time so that we could live this moment forever and love you like anything.</p>
+   <p>I always get excited for this day. I wish you could see it though my eyes, you would see the person whom I love and that is you and you are the best person I have ever known. You are special and I love you for that.</p>
+   <p>Thank you for all the memories which you have given to me all these year and I had the best time in my life with you. You are the coolest person I have ever known. I will always cherish it for the rest of my life.</p>
+   <p>Don't stop dreaming because sky is the limit. Keep that smile on your face, it suits you. Keep growing, keep husling and if you ever need a shoulder to cry on, I'll be there.</p>
+   <p>Always and forever,</p>
+   <div class="sign">Yours truly,<br>Pritisha♡ </div>
+  
+  </article>
+ </div>
+</section>
+
+<section>
+ <div class="section-inner">
+  <div class="section-head"><span class="kicker">just to let you know</span><h2>That you are the love of my life.</h2><p>I just can't take my eyes off you.</p><p><b>Reasons</b></p></div>
+  <div class="reasons">
+   <div class="reason"><span>🌷</span><h3>Your smile</h3><p>The warmth in my coldest days.</p></div>
+   <div class="reason"><span>✨</span><h3>Your laughter</h3><p>It is like a melody which brings me joy everytime, whenever I am at my lowest, it works like a magic.</p></div>
+   <div class="reason"><span>💗</span><h3>The whole you</h3><p>Nothing but you, you are enough; more than enough.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="last">
+ <div class="heart">♡</div>
+ <h2>That's it,<br>I hope you liked it.</h2>
+ <p>May this year be kinder to you and I hope you achieve all the things which you have ever wanted.</p>
+ <div class="heart">♥</div>
+ <div class="footer">HAPPY BIRTHDAY❤️ · MADE WITH All LOVE</div>
+ <div class="music-note">P.S. You are my queen and you deserve to feel special every single day.</div>
+</footer>
+<script>
+document.addEventListener('click',e=>{
+ if(e.target.closest('a')){
+   for(let i=0;i<12;i++){
+    const s=document.createElement('span');s.className='float';s.textContent=['♡','♥','✧'][Math.floor(Math.random()*3)];
+    s.style.left=Math.random()*100+'vw';s.style.animationDuration=(4+Math.random()*3)+'s';s.style.fontSize=(14+Math.random()*18)+'px';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),7500);
+   }
+ }
+});
+</script>
+</body>
+</html>
